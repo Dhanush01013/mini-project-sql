@@ -1,0 +1,14 @@
+create database employee;
+use employee;
+create table Department(Department_id int primary key, Department_name varchar(100));
+create table location(location_id int primary key, location varchar(30));
+create table employee(employee_id int,employee_name varchar(50),gender varchar(10),age int, hire_date date,designation varchar(100),Department_id int,location_id int,salary decimal(10,2),FOREIGN KEY(Department_id)REFERENCES Department (Department_id),FOREIGN KEY(location_id)REFERENCES location(location_id));
+alter table employee add COLUMN email VARCHAR(100);
+alter table employee MODIFY column designation varchar(150);
+alter table employee drop column age;
+alter table employee rename column hire_date to date_of_joining;
+rename table Department to Department_info;
+rename table location to locations;
+TRUNCATE TABLE employee;
+drop table employee;
+drop database employee;
